@@ -1,0 +1,29 @@
+rules_version = '2';
+
+// TEKZO Firestore security rules
+// ------------------------------------------------------------------
+// ALL business data is read and written through the Express API using the
+// Firebase Admin SDK (which bypasses these rules). The web client must NEVER
+// talk to Firestore directly for business modules, so the default is DENY ALL.
+//
+// When a future module needs direct client access (for example realtime chat
+// or live location), add a narrowly scoped rule for that collection ONLY and
+// document it in docs/DATABASE.md. Roles must come from the backend (custom
+// claims or the users/{uid} document), never from client-supplied data.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Users can read ONLY their own profile document. Writes are backend-only
+    // so nobody can grant themselves a role or switch business.
+    match /users/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow write: if false;
+    }
+
+    // Everything else (customers, businesses, bookings, payments, ...) is
+    // backend-only for now.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,48 @@
+/*
+ * TEKZO design tokens - the single source of truth for the look of the app.
+ * Tailwind v4 turns every variable in @theme into utilities
+ * (e.g. --color-primary -> bg-primary / text-primary / border-primary).
+ * To re-theme TEKZO, change values here. Never hardcode hex colours in components.
+ */
+@theme {
+  /* Brand */
+  --color-primary: #344f46;
+  --color-primary-hover: #2a4139;
+  --color-primary-soft: #3f5d53;
+  --color-sage: #78958a;
+  --color-sage-light: #e7eee9;
+  --color-accent: #d8b9a5;
+  --color-accent-soft: #f3e8e0;
+
+  /* Surfaces & text */
+  --color-canvas: #f5f6f2;
+  --color-surface: #ffffff;
+  --color-ink: #26332e;
+  --color-muted: #78847d;
+  --color-line: #e4e9e4;
+
+  /* Status only (alerts / badges) */
+  --color-success: #3f8f62;
+  --color-success-soft: #e4f2ea;
+  --color-warning: #b7791f;
+  --color-warning-soft: #fbf0d9;
+  --color-danger: #c0392b;
+  --color-danger-soft: #fbe6e3;
+
+  /* Typography */
+  --font-sans: 'Plus Jakarta Sans', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Radius */
+  --radius-control: 0.75rem;
+  --radius-card: 1.25rem;
+
+  /* Shadows */
+  --shadow-card: 0 1px 2px rgb(38 51 46 / 0.04), 0 4px 16px rgb(38 51 46 / 0.05);
+  --shadow-pop: 0 10px 40px rgb(38 51 46 / 0.14);
+
+  /* Component sizes (used as arbitrary values, e.g. w-(--size-sidebar)) */
+  --size-sidebar: 17rem;
+  --size-sidebar-collapsed: 5.25rem;
+  --size-navbar: 4.5rem;
+  --size-control: 2.75rem;
+}
